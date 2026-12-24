@@ -1,0 +1,2 @@
+database,dataset_size,hnsw_ef,recall_at_10
+Qdrant,10000,40,0.929

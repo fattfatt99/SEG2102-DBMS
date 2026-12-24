@@ -1,0 +1,6 @@
+database,dataset_size,trial,avg_search_ms,p95_search_ms
+Qdrant,10000,1,9.7407,24.0644
+Qdrant,10000,2,10.5978,29.0643
+Qdrant,10000,3,9.0374,24.216
+Qdrant,10000,4,8.9892,23.3849
+Qdrant,10000,5,9.3205,25.5277

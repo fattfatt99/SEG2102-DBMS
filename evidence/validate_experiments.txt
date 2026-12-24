@@ -1,0 +1,41 @@
+[2026-12-25T02:49:43.4331789+08:00] python -u validate_experiments.py
+
+=== DATASET VALIDATION ===
+[PASS] Dataset 1000: correct shape
+[PASS] Dataset 1000: no NaN or infinity
+[PASS] Dataset 1000: normalized vectors
+[PASS] Dataset 5000: correct shape
+[PASS] Dataset 5000: no NaN or infinity
+[PASS] Dataset 5000: normalized vectors
+[PASS] Dataset 10000: correct shape
+[PASS] Dataset 10000: no NaN or infinity
+[PASS] Dataset 10000: normalized vectors
+[PASS] Query dataset: correct shape
+
+=== REPEATED BENCHMARK VALIDATION ===
+[PASS] 45 experimental result rows
+[PASS] All three databases included
+[PASS] All dataset sizes included
+[PASS] All experiments use 128 dimensions
+[PASS] MongoDB, 1000: five complete trials
+[PASS] MongoDB, 5000: five complete trials
+[PASS] MongoDB, 10000: five complete trials
+[PASS] PostgreSQL pgvector, 1000: five complete trials
+[PASS] PostgreSQL pgvector, 5000: five complete trials
+[PASS] PostgreSQL pgvector, 10000: five complete trials
+[PASS] Qdrant, 1000: five complete trials
+[PASS] Qdrant, 5000: five complete trials
+[PASS] Qdrant, 10000: five complete trials
+[PASS] insertion_seconds: valid non-negative measurements
+[PASS] avg_search_ms: valid non-negative measurements
+[PASS] p95_search_ms: valid non-negative measurements
+[PASS] P95 latency is at least average latency
+
+=== SUMMARY VALIDATION ===
+[PASS] Summary statistics file exists
+[PASS] Nine database-size summary rows
+
+=== VALIDATION SUMMARY ===
+
+All automated validation checks passed!
+[2026-12-25T02:49:44.6733558+08:00] exit code 0

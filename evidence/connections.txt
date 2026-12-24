@@ -1,0 +1,17 @@
+SEG2102 - Database Connection Test
+========================================
+
+Testing Qdrant...
+Qdrant connected successfully!
+Collections: []
+
+Testing MongoDB...
+MongoDB connected successfully!
+Test documents: 0
+
+Testing PostgreSQL + pgvector...
+PostgreSQL connected successfully!
+PostgreSQL: PostgreSQL 17.11 (Debian 17.11-1.pgdg12+2) on x86_64-pc-linux-gnu
+pgvector: Not enabled
+
+Connection testing completed.

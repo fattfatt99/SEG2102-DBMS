@@ -1,0 +1,8 @@
+[2026-12-25T02:49:44.6760460+08:00] python -u evaluate_recall.py
+Evaluating Recall@10...
+Qdrant: Recall@10 = 100.00%
+MongoDB: Recall@10 = 94.80%
+PostgreSQL pgvector: Recall@10 = 52.50%
+
+Results saved to results\recall_results.csv
+[2026-12-25T02:49:52.2811988+08:00] exit code 0

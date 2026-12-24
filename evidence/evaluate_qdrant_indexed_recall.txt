@@ -1,0 +1,4 @@
+[2026-12-25T02:50:10.8599987+08:00] python -u evaluate_qdrant_indexed_recall.py
+Qdrant indexed Recall@10: 92.90%
+Results saved to results\qdrant_indexed_recall.csv
+[2026-12-25T02:50:15.5284131+08:00] exit code 0

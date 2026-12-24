@@ -1,0 +1,17 @@
+[2026-12-25T02:50:15.5296993+08:00] python -u diagnose_qdrant.py
+localhost: 10000 points, 10000 indexed
+127.0.0.1: 10000 points, 10000 indexed
+Query 1, localhost: 2049.28 ms
+Query 1, 127.0.0.1: 10.82 ms
+Query 2, 127.0.0.1: 9.27 ms
+Query 2, localhost: 2040.80 ms
+Query 3, localhost: 2019.94 ms
+Query 3, 127.0.0.1: 19.39 ms
+Query 4, 127.0.0.1: 5.07 ms
+Query 4, localhost: 2030.46 ms
+Query 5, localhost: 2027.99 ms
+Query 5, 127.0.0.1: 12.27 ms
+localhost mean: 2033.69 ms
+127.0.0.1 mean: 11.36 ms
+Saved individual measurements to results\qdrant_connection_diagnostic.csv
+[2026-12-25T02:50:33.4799456+08:00] exit code 0

@@ -1,0 +1,87 @@
+# SEG2102 · Vector search with three Docker databases
+
+This repository contains a fresh Windows run on 25 December 2026 (UTC+08). The benchmark compares Qdrant exact search, MongoDB Atlas Local vector search and PostgreSQL with pgvector. An additional test reuses the final Qdrant collection after enabling indexing. All data are synthetic.
+
+## Reproduce the experiment
+
+Use a clean clone, Windows PowerShell, Docker Desktop with Linux containers and Python 3.14 (tested with 3.14.5). The scripts recreate benchmark tables and collections and overwrite results. Keep the committed evidence in a separate clone. Use dedicated local containers only. The Compose file contains disposable local test credentials. Do not reuse them elsewhere. Ensure ports 6333, 27017 and 5433 are free. Docker image digests are recorded in [docker.txt](evidence/docker.txt). For exact images use the listed name@sha256 values in place of the moving tags.
+
+~~~powershell
+git clone https://github.com/fattfatt99/SEG2102-DBMS.git
+cd SEG2102-DBMS
+python -m venv .venv
+$py = ".\.venv\Scripts\python.exe"
+& $py -m pip install -r requirements-tested.txt
+$env:PGHOSTADDR = "127.0.0.1"
+$env:PGCONNECT_TIMEOUT = "8"
+$env:PYTHONUNBUFFERED = "1"
+$env:MPLBACKEND = "Agg"
+docker compose -p seg2102fresh up -d
+docker compose -p seg2102fresh ps
+~~~
+
+Wait for MongoDB to be healthy. The supplied arrays are ready to use. To regenerate them use the environment's Python with generate_dataset.py. The fixed seed is 42. The smaller inputs are prefixes of the 10,000-vector dataset.
+
+~~~powershell
+& $py test_connections.py
+& $py run_repeated_benchmarks.py
+& $py analyze_repeated_results.py
+& $py validate_experiments.py
+& $py evaluate_recall.py
+& $py verify_postgresql_index.py
+~~~
+
+Check the connection messages for success. The PostgreSQL benchmark creates the vector extension on first use. Baseline recall requires the retained 10,000 records, so run it before changing the Qdrant configuration. The PostgreSQL plan check disables sequential scans in its session. It shows an available index path and cannot prove which plan every timed query used.
+
+~~~powershell
+& $py enable_qdrant_index.py
+& $py check_qdrant_index.py
+~~~
+
+Wait until the status is green and the indexed count reaches 10,000. Repeat the check if needed.
+
+~~~powershell
+& $py benchmark_qdrant_indexed.py
+& $py evaluate_qdrant_indexed_recall.py
+& $py diagnose_qdrant.py
+& $py check_archive.py
+& $py report_plots.py
+& $py show_results.py
+& $py verify_neighbors.py
+docker compose -p seg2102fresh stop
+~~~
+
+## Interpreting the measurements
+
+Each baseline rebuilds the data for five trials at 1,000, 5,000 and 10,000 vectors. Each trial warms up with ten queries and times 100 top-ten queries. The 45 rows in [all_trials.csv](results_repeated/all_trials.csv) cover 4,500 timed requests. The supplementary five trials share one indexed collection. The P95 column averages the five within-trial percentiles. Error bars show sample SD across trials. Recall uses the final retained dataset and a separate 100-query evaluation.
+
+The run uses 127.0.0.1 for Qdrant and PostgreSQL and localhost for MongoDB. An earlier attempt stalled connecting to PostgreSQL through localhost. Its partial timings were excluded. PGHOSTADDR fixes the PostgreSQL address for the full rerun. The Qdrant diagnostic alternates the first client across five matched pairs at ef 40 with exact search disabled. It is a small client-side check. Do not generalize it to engine performance or combine it with historical runs. Workload, host activity, index construction and cache state can change results.
+
+## Execution evidence
+
+The JPGs are Windows screenshots of a Python monitor. **Execution log** views display output captured from the named command. **Live execution** views run the listed commands as subprocesses and display their output. **Generated graphs** shows the four PNGs from report_plots. Full log files preserve the lines outside the visible window.
+
+| Stage | Screenshot | Supporting data |
+|---|---|---|
+| Baseline trials | [Qdrant](evidence/qdrant.jpg) · [MongoDB](evidence/mongodb.jpg) · [PostgreSQL](evidence/postgresql.jpg) · [Completion](evidence/completion.jpg) | [Timestamped output](evidence/run_repeated_benchmarks.txt) · [Individual trials](results_repeated/) |
+| Validation | [Checks](evidence/validation.jpg) | [Summary](results_repeated/summary_statistics.csv) · [Recalculation](evidence/check_archive.txt) |
+| Baseline recall | [Recall@10](evidence/recall.jpg) | [CSV](results/recall_results.csv) · [PostgreSQL plan](evidence/verify_postgresql_index.txt) |
+| Indexed search | [Latency](evidence/indexed.jpg) · [Recall](evidence/indexed-recall.jpg) | [Index configuration](evidence/check_qdrant_index.txt) · [Timing](results/qdrant_indexed_results.csv) · [Recall](results/qdrant_indexed_recall.csv) |
+| Connection test | [Paired observations](evidence/diagnostic.jpg) | [Raw measurements](results/qdrant_connection_diagnostic.csv) |
+| Follow-up | [Docker and live neighbour check](evidence/live.jpg) | [Returned IDs and exact reference sets](results/followup_neighbors.jsonl) |
+| Analysis | [Summary](evidence/summary.jpg) · [Graphs](evidence/graphs.jpg) | [Full-size report plots](report_plots/) · [Original analysis plots](charts_final/) |
+
+The follow-up reads all three databases again after Qdrant indexing. Its exact Qdrant queries explicitly request exact search. Its IDs document that separate verification pass. Timing scripts save trial aggregates. They do not retain every individual latency.
+
+## Results at 10,000 vectors
+
+| Configuration | Mean latency (ms) | Mean trial P95 (ms) | Recall@10 |
+|---|---:|---:|---:|
+| MongoDB | 9.4481 ± 1.0327 | 11.5652 ± 1.2442 | 94.8% |
+| PostgreSQL pgvector | 2.7744 ± 0.6729 | 3.9293 ± 0.8768 | 52.5% |
+| Qdrant exact | 12.8714 ± 3.3811 | 29.8239 ± 6.9572 | 100.0% |
+| Qdrant indexed | 9.5371 ± 0.6640 | 25.2515 ± 2.2682 | 92.9% |
+
+Across five paired queries the indexed Qdrant client averaged 2033.69 ms via localhost and 11.36 ms via 127.0.0.1. The ratio of these means was 178.97×.
+
+**Follow-up check.** MongoDB returned 944 of 1,000 reference neighbours (94.4%) in the later ID-level check, versus 94.8% in the primary evaluation. The recorded difference is 0.4 percentage points. Its cause was not isolated. The other three follow-up scores matched the primary measurements. The table uses the primary evaluation throughout. The follow-up file cannot reconstruct the primary retrieval IDs.

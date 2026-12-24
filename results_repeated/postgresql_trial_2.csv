@@ -1,0 +1,4 @@
+database,dataset_size,dimensions,insertion_seconds,index_seconds,avg_search_ms,p95_search_ms
+PostgreSQL pgvector,1000,128,0.0447,0.3345,1.7665,2.9155
+PostgreSQL pgvector,5000,128,0.1698,1.049,1.4458,1.9844
+PostgreSQL pgvector,10000,128,0.3259,4.4891,2.3436,3.4398

@@ -1,0 +1,8 @@
+[2026-12-25T02:49:53.5795761+08:00] python -u enable_qdrant_index.py
+Updating Qdrant indexing configuration...
+Waiting for Qdrant optimization...
+Check 1: status=yellow, indexed_vectors=0
+Check 2: status=green, indexed_vectors=10000
+
+HNSW indexing detected!
+[2026-12-25T02:49:59.0690889+08:00] exit code 0

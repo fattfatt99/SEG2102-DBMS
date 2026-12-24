@@ -1,0 +1,14 @@
+[2026-12-25T02:49:59.0724411+08:00] python -u check_qdrant_index.py
+Collection status: green
+Points count: 10000
+Indexed vectors: 10000
+
+HNSW configuration:
+m=16 ef_construct=100 full_scan_threshold=10 max_indexing_threads=0 on_disk=False memory=None payload_m=None inline_storage=None
+
+Optimizer configuration:
+deleted_threshold=0.2 vacuum_min_vector_number=1000 default_segment_number=0 max_segment_size=None memmap_threshold=None indexing_threshold=100 flush_interval_sec=5 max_optimization_threads=None prevent_unoptimized=None
+
+Vector configuration:
+size=128 distance=<Distance.COSINE: 'Cosine'> hnsw_config=None quantization_config=None on_disk=None memory=None datatype=None multivector_config=None
+[2026-12-25T02:50:01.8998871+08:00] exit code 0

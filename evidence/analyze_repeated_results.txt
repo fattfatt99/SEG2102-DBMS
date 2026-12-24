@@ -1,0 +1,21 @@
+[2026-12-25T02:49:35.6981965+08:00] python -u analyze_repeated_results.py
+
+Summary statistics:
+           database  dataset_size  insertion_seconds_mean  insertion_seconds_std  avg_search_ms_mean  avg_search_ms_std  p95_search_ms_mean  p95_search_ms_std
+            MongoDB          1000                 0.12738               0.051016             8.79166           0.757303            10.86434           1.044005
+PostgreSQL pgvector          1000                 0.05632               0.011829             1.86062           0.397404             3.00994           0.628514
+             Qdrant          1000                 0.13956               0.039540            13.32318           2.165629            31.61186           3.252365
+            MongoDB          5000                 0.38772               0.075608             9.84946           0.510771            12.21758           1.024325
+PostgreSQL pgvector          5000                 0.15648               0.016792             2.29036           0.695784             3.53472           1.241902
+             Qdrant          5000                 0.78402               0.056789            13.01714           2.780163            31.85650           3.313027
+            MongoDB         10000                 0.93178               0.206646             9.44814           1.032689            11.56524           1.244151
+PostgreSQL pgvector         10000                 0.32442               0.033772             2.77444           0.672907             3.92926           0.876756
+             Qdrant         10000                 1.73052               0.085021            12.87136           3.381080            29.82390           6.957179
+
+Saved summary: results_repeated\summary_statistics.csv
+Saved chart: charts_final\insertion_mean_std.png
+Saved chart: charts_final\search_latency_mean_std.png
+Saved chart: charts_final\p95_latency_mean_std.png
+
+Analysis completed successfully!
+[2026-12-25T02:49:43.4319589+08:00] exit code 0

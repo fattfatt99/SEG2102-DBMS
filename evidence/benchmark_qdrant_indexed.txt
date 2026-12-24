@@ -1,0 +1,27 @@
+[2026-12-25T02:50:01.9937803+08:00] python -u benchmark_qdrant_indexed.py
+Collection status: green
+Total vectors: 10000
+Indexed vectors: 10000
+
+Trial 1/5
+Average latency: 9.7407 ms
+P95 latency: 24.0644 ms
+
+Trial 2/5
+Average latency: 10.5978 ms
+P95 latency: 29.0643 ms
+
+Trial 3/5
+Average latency: 9.0374 ms
+P95 latency: 24.2160 ms
+
+Trial 4/5
+Average latency: 8.9892 ms
+P95 latency: 23.3849 ms
+
+Trial 5/5
+Average latency: 9.3205 ms
+P95 latency: 25.5277 ms
+
+Results saved to results\qdrant_indexed_results.csv
+[2026-12-25T02:50:10.8582483+08:00] exit code 0

@@ -1,0 +1,4 @@
+database,dataset_size,dimensions,insertion_seconds,index_seconds,avg_search_ms,p95_search_ms
+MongoDB,1000,128,0.0955,2.0743,9.4711,11.3259
+MongoDB,5000,128,0.3352,3.1492,10.2643,13.002
+MongoDB,10000,128,1.1863,3.1014,10.3437,12.8571

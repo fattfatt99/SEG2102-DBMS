@@ -1,0 +1,6 @@
+seg2102fresh-postgres-1 pgvector/pgvector:pg17 Up 3 minutes
+seg2102fresh-qdrant-1 qdrant/qdrant:latest Up 3 minutes
+seg2102fresh-mongodb-1 mongodb/mongodb-atlas-local:preview Up 3 minutes (healthy)
+["qdrant/qdrant@sha256:9bfc89f9914fc14876a88c05270685921a55b8877b254a98bcc1cc2f0a424cd2"]
+["pgvector/pgvector@sha256:ac08538c6f8b9904c33c8224c5e5706dbe760aca29db1d096972b4052c22a75d"]
+["mongodb/mongodb-atlas-local@sha256:ff75fd47e918952cc91094e888e8aeb7529aeb70f987b075aeef3944c9bd8014"]

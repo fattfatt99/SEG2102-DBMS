@@ -1,0 +1,397 @@
+[2026-12-25T02:45:47.8686529+08:00] python -u run_repeated_benchmarks.py
+
+=======================================================
+Starting repeated benchmarks: Qdrant
+=======================================================
+
+Qdrant - Trial 1/5
+
+Benchmarking Qdrant with 1000 vectors...
+Inserted: 1000 vectors
+Insertion time: 0.1805 seconds
+Average search: 10.3167 ms
+P95 search: 26.5017 ms
+
+Benchmarking Qdrant with 5000 vectors...
+Inserted: 5000 vectors
+Insertion time: 0.8332 seconds
+Average search: 12.2349 ms
+P95 search: 31.9321 ms
+
+Benchmarking Qdrant with 10000 vectors...
+Inserted: 10000 vectors
+Insertion time: 1.7388 seconds
+Average search: 11.0744 ms
+P95 search: 31.0343 ms
+
+Results saved to results\qdrant_results.csv
+Saved: results_repeated\qdrant_trial_1.csv
+
+Qdrant - Trial 2/5
+
+Benchmarking Qdrant with 1000 vectors...
+Inserted: 1000 vectors
+Insertion time: 0.0935 seconds
+Average search: 14.9556 ms
+P95 search: 32.4681 ms
+
+Benchmarking Qdrant with 5000 vectors...
+Inserted: 5000 vectors
+Insertion time: 0.7392 seconds
+Average search: 14.3591 ms
+P95 search: 32.7918 ms
+
+Benchmarking Qdrant with 10000 vectors...
+Inserted: 10000 vectors
+Insertion time: 1.7483 seconds
+Average search: 17.9117 ms
+P95 search: 35.8076 ms
+
+Results saved to results\qdrant_results.csv
+Saved: results_repeated\qdrant_trial_2.csv
+
+Qdrant - Trial 3/5
+
+Benchmarking Qdrant with 1000 vectors...
+Inserted: 1000 vectors
+Insertion time: 0.1440 seconds
+Average search: 15.8479 ms
+P95 search: 33.2276 ms
+
+Benchmarking Qdrant with 5000 vectors...
+Inserted: 5000 vectors
+Insertion time: 0.7137 seconds
+Average search: 17.1229 ms
+P95 search: 36.7109 ms
+
+Benchmarking Qdrant with 10000 vectors...
+Inserted: 10000 vectors
+Insertion time: 1.8165 seconds
+Average search: 13.1314 ms
+P95 search: 32.7003 ms
+
+Results saved to results\qdrant_results.csv
+Saved: results_repeated\qdrant_trial_3.csv
+
+Qdrant - Trial 4/5
+
+Benchmarking Qdrant with 1000 vectors...
+Inserted: 1000 vectors
+Insertion time: 0.1050 seconds
+Average search: 12.8475 ms
+P95 search: 35.0959 ms
+
+Benchmarking Qdrant with 5000 vectors...
+Inserted: 5000 vectors
+Insertion time: 0.7910 seconds
+Average search: 11.3024 ms
+P95 search: 29.9864 ms
+
+Benchmarking Qdrant with 10000 vectors...
+Inserted: 10000 vectors
+Insertion time: 1.7607 seconds
+Average search: 13.4529 ms
+P95 search: 31.7657 ms
+
+Results saved to results\qdrant_results.csv
+Saved: results_repeated\qdrant_trial_4.csv
+
+Qdrant - Trial 5/5
+
+Benchmarking Qdrant with 1000 vectors...
+Inserted: 1000 vectors
+Insertion time: 0.1748 seconds
+Average search: 12.6482 ms
+P95 search: 30.7660 ms
+
+Benchmarking Qdrant with 5000 vectors...
+Inserted: 5000 vectors
+Insertion time: 0.8430 seconds
+Average search: 10.0664 ms
+P95 search: 27.8613 ms
+
+Benchmarking Qdrant with 10000 vectors...
+Inserted: 10000 vectors
+Insertion time: 1.5883 seconds
+Average search: 8.7864 ms
+P95 search: 17.8116 ms
+
+Results saved to results\qdrant_results.csv
+Saved: results_repeated\qdrant_trial_5.csv
+
+=======================================================
+Starting repeated benchmarks: MongoDB
+=======================================================
+
+MongoDB - Trial 1/5
+MongoDB connected successfully!
+
+Benchmarking MongoDB with 1000 vectors...
+Inserted: 1000 vectors
+Insertion time: 0.0955 seconds
+Index readiness time: 2.0743 seconds
+Average search: 9.4711 ms
+P95 search: 11.3259 ms
+
+Benchmarking MongoDB with 5000 vectors...
+Inserted: 5000 vectors
+Insertion time: 0.3352 seconds
+Index readiness time: 3.1492 seconds
+Average search: 10.2643 ms
+P95 search: 13.0020 ms
+
+Benchmarking MongoDB with 10000 vectors...
+Inserted: 10000 vectors
+Insertion time: 1.1863 seconds
+Index readiness time: 3.1014 seconds
+Average search: 10.3437 ms
+P95 search: 12.8571 ms
+
+Results saved to results\mongodb_results.csv
+Saved: results_repeated\mongodb_trial_1.csv
+
+MongoDB - Trial 2/5
+MongoDB connected successfully!
+
+Benchmarking MongoDB with 1000 vectors...
+Inserted: 1000 vectors
+Insertion time: 0.2048 seconds
+Index readiness time: 4.1793 seconds
+Average search: 9.0405 ms
+P95 search: 11.5983 ms
+
+Benchmarking MongoDB with 5000 vectors...
+Inserted: 5000 vectors
+Insertion time: 0.3618 seconds
+Index readiness time: 2.0788 seconds
+Average search: 9.1012 ms
+P95 search: 11.4526 ms
+
+Benchmarking MongoDB with 10000 vectors...
+Inserted: 10000 vectors
+Insertion time: 1.0718 seconds
+Index readiness time: 2.0751 seconds
+Average search: 8.2867 ms
+P95 search: 10.5578 ms
+
+Results saved to results\mongodb_results.csv
+Saved: results_repeated\mongodb_trial_2.csv
+
+MongoDB - Trial 3/5
+MongoDB connected successfully!
+
+Benchmarking MongoDB with 1000 vectors...
+Inserted: 1000 vectors
+Insertion time: 0.0885 seconds
+Index readiness time: 2.0838 seconds
+Average search: 8.2835 ms
+P95 search: 11.2823 ms
+
+Benchmarking MongoDB with 5000 vectors...
+Inserted: 5000 vectors
+Insertion time: 0.5165 seconds
+Index readiness time: 2.1618 seconds
+Average search: 10.1565 ms
+P95 search: 11.4942 ms
+
+Benchmarking MongoDB with 10000 vectors...
+Inserted: 10000 vectors
+Insertion time: 0.9171 seconds
+Index readiness time: 2.0678 seconds
+Average search: 8.5937 ms
+P95 search: 10.0166 ms
+
+Results saved to results\mongodb_results.csv
+Saved: results_repeated\mongodb_trial_3.csv
+
+MongoDB - Trial 4/5
+MongoDB connected successfully!
+
+Benchmarking MongoDB with 1000 vectors...
+Inserted: 1000 vectors
+Insertion time: 0.1546 seconds
+Index readiness time: 2.0718 seconds
+Average search: 9.4254 ms
+P95 search: 11.0900 ms
+
+Benchmarking MongoDB with 5000 vectors...
+Inserted: 5000 vectors
+Insertion time: 0.3907 seconds
+Index readiness time: 3.0948 seconds
+Average search: 9.5333 ms
+P95 search: 11.5147 ms
+
+Benchmarking MongoDB with 10000 vectors...
+Inserted: 10000 vectors
+Insertion time: 0.8257 seconds
+Index readiness time: 4.1206 seconds
+Average search: 9.3930 ms
+P95 search: 11.8034 ms
+
+Results saved to results\mongodb_results.csv
+Saved: results_repeated\mongodb_trial_4.csv
+
+MongoDB - Trial 5/5
+MongoDB connected successfully!
+
+Benchmarking MongoDB with 1000 vectors...
+Inserted: 1000 vectors
+Insertion time: 0.0935 seconds
+Index readiness time: 2.0653 seconds
+Average search: 7.7378 ms
+P95 search: 9.0252 ms
+
+Benchmarking MongoDB with 5000 vectors...
+Inserted: 5000 vectors
+Insertion time: 0.3344 seconds
+Index readiness time: 3.1088 seconds
+Average search: 10.1920 ms
+P95 search: 13.6244 ms
+
+Benchmarking MongoDB with 10000 vectors...
+Inserted: 10000 vectors
+Insertion time: 0.6580 seconds
+Index readiness time: 4.2067 seconds
+Average search: 10.6236 ms
+P95 search: 12.5913 ms
+
+Results saved to results\mongodb_results.csv
+Saved: results_repeated\mongodb_trial_5.csv
+
+=======================================================
+Starting repeated benchmarks: PostgreSQL
+=======================================================
+
+PostgreSQL - Trial 1/5
+
+Benchmarking PostgreSQL with 1000 vectors...
+Inserted: 1000 vectors
+Insertion time: 0.0530 seconds
+HNSW index time: 0.3262 seconds
+Average search: 1.9257 ms
+P95 search: 2.5832 ms
+
+Benchmarking PostgreSQL with 5000 vectors...
+Inserted: 5000 vectors
+Insertion time: 0.1516 seconds
+HNSW index time: 2.4075 seconds
+Average search: 2.8157 ms
+P95 search: 4.3940 ms
+
+Benchmarking PostgreSQL with 10000 vectors...
+Inserted: 10000 vectors
+Insertion time: 0.3123 seconds
+HNSW index time: 4.7805 seconds
+Average search: 1.8353 ms
+P95 search: 2.8307 ms
+
+Results saved to results\postgresql_results.csv
+Saved: results_repeated\postgresql_trial_1.csv
+
+PostgreSQL - Trial 2/5
+
+Benchmarking PostgreSQL with 1000 vectors...
+Inserted: 1000 vectors
+Insertion time: 0.0447 seconds
+HNSW index time: 0.3345 seconds
+Average search: 1.7665 ms
+P95 search: 2.9155 ms
+
+Benchmarking PostgreSQL with 5000 vectors...
+Inserted: 5000 vectors
+Insertion time: 0.1698 seconds
+HNSW index time: 1.0490 seconds
+Average search: 1.4458 ms
+P95 search: 1.9844 ms
+
+Benchmarking PostgreSQL with 10000 vectors...
+Inserted: 10000 vectors
+Insertion time: 0.3259 seconds
+HNSW index time: 4.4891 seconds
+Average search: 2.3436 ms
+P95 search: 3.4398 ms
+
+Results saved to results\postgresql_results.csv
+Saved: results_repeated\postgresql_trial_2.csv
+
+PostgreSQL - Trial 3/5
+
+Benchmarking PostgreSQL with 1000 vectors...
+Inserted: 1000 vectors
+Insertion time: 0.0659 seconds
+HNSW index time: 0.3284 seconds
+Average search: 2.1680 ms
+P95 search: 3.1911 ms
+
+Benchmarking PostgreSQL with 5000 vectors...
+Inserted: 5000 vectors
+Insertion time: 0.1413 seconds
+HNSW index time: 2.4223 seconds
+Average search: 2.8972 ms
+P95 search: 4.9563 ms
+
+Benchmarking PostgreSQL with 10000 vectors...
+Inserted: 10000 vectors
+Insertion time: 0.2749 seconds
+HNSW index time: 4.4394 seconds
+Average search: 3.2258 ms
+P95 search: 4.2733 ms
+
+Results saved to results\postgresql_results.csv
+Saved: results_repeated\postgresql_trial_3.csv
+
+PostgreSQL - Trial 4/5
+
+Benchmarking PostgreSQL with 1000 vectors...
+Inserted: 1000 vectors
+Insertion time: 0.0466 seconds
+HNSW index time: 0.1797 seconds
+Average search: 1.2288 ms
+P95 search: 2.3742 ms
+
+Benchmarking PostgreSQL with 5000 vectors...
+Inserted: 5000 vectors
+Insertion time: 0.1782 seconds
+HNSW index time: 1.4578 seconds
+Average search: 1.6281 ms
+P95 search: 2.5613 ms
+
+Benchmarking PostgreSQL with 10000 vectors...
+Inserted: 10000 vectors
+Insertion time: 0.3632 seconds
+HNSW index time: 5.4941 seconds
+Average search: 2.9909 ms
+P95 search: 3.9445 ms
+
+Results saved to results\postgresql_results.csv
+Saved: results_repeated\postgresql_trial_4.csv
+
+PostgreSQL - Trial 5/5
+
+Benchmarking PostgreSQL with 1000 vectors...
+Inserted: 1000 vectors
+Insertion time: 0.0714 seconds
+HNSW index time: 0.3327 seconds
+Average search: 2.2141 ms
+P95 search: 3.9857 ms
+
+Benchmarking PostgreSQL with 5000 vectors...
+Inserted: 5000 vectors
+Insertion time: 0.1415 seconds
+HNSW index time: 2.4012 seconds
+Average search: 2.6650 ms
+P95 search: 3.7776 ms
+
+Benchmarking PostgreSQL with 10000 vectors...
+Inserted: 10000 vectors
+Insertion time: 0.3458 seconds
+HNSW index time: 6.0767 seconds
+Average search: 3.4766 ms
+P95 search: 5.1580 ms
+
+Results saved to results\postgresql_results.csv
+Saved: results_repeated\postgresql_trial_5.csv
+
+All repeated benchmarks completed!
+Combined results saved to: results_repeated\all_trials.csv
+[2026-12-25T02:49:35.6845704+08:00] exit code 0

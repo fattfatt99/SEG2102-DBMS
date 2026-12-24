@@ -1,0 +1,4 @@
+database,dataset_size,dimensions,insertion_seconds,avg_search_ms,p95_search_ms
+Qdrant,1000,128,0.105,12.8475,35.0959
+Qdrant,5000,128,0.791,11.3024,29.9864
+Qdrant,10000,128,1.7607,13.4529,31.7657
