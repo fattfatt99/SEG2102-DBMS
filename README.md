@@ -130,3 +130,30 @@ Wait for 10,000 indexed points before starting. The scripts refuse to overwrite 
 - [Fresh indexes](evidence/rebuild.jpg) and [log](evidence/rebuild.txt). Three new collections use shuffled insertion seeds 3101 through 3103. Each build gets one test block per setting. Rebuild timings include different background conditions and should be compared within this phase.
 - [Upstream check](evidence/upstream.jpg) and [log](evidence/upstream.txt). The unchanged [ANN-Benchmarks source](https://github.com/erikbern/ann-benchmarks/tree/2e081ad32c1eccab72dcb739ad886c310b90f715) is MIT licensed. See the [license](https://github.com/erikbern/ann-benchmarks/blob/2e081ad32c1eccab72dcb739ad886c310b90f715/LICENSE) and [Aumüller et al.](https://doi.org/10.1016/j.is.2019.02.006). We ran the random-xs-20-angular generator and BruteForceBLAS on its 1,000 queries. This checks one baseline, not the entire paper. The generator and search share the same implementation. Our transfer script independently checks the exact ID sets against NumPy sorting on the project inputs. In-process BLAS time excludes the database client path.
 - [Validation screenshot](evidence/extension-check.jpg), [validation output](evidence/extension_check.txt), [graphs](evidence/extension-graphs.jpg), [PNGs](report_plots/), [raw records](extension/) and [summary](extension/summary.csv). Execution-log screenshots show saved command output. The validation window executes a new check. The summary reports mean and sample SD across blocks. Query IDs start at zero. The three rebuilds use test_truth.csv. CPU seconds cover the whole cgroup interval including warm-up and polling overhead. End memory is a cgroup snapshot including cache, not a peak or index size. No isolation from host activity was assumed.
+
+## Selection stability · offline reanalysis
+
+This analysis uses the archived tuning records from commit 8945371. It needs no Docker service or new database calls. Run from the repository root with the tested dependencies. In a new PowerShell session leave STUDY_OUT unset to use the archived extension directory. The two scripts refresh the derived stability files and figures only.
+
+~~~powershell
+$py = ".\.venv\Scripts\python.exe"
+& $py -u stability.py
+& $py stability_plots.py
+~~~
+
+The [analysis code](stability.py) verifies the 3,000 tuning requests against the saved reference IDs, checks the 30 block summaries and reproduces the locked choice. Within each retained sample, it computes mean Recall@10 and mean client latency across rounds. It keeps the eligible mode with the lowest latency, breaking ties in the order exact, 20, 40, 80, 160, 320. All six modes from a round move together. The test set never enters selection.
+
+| Omitted tuning round | Selected | Mean ms | Runner-up | Gap ms |
+|---|---|---:|---|---:|
+| None | ef 320 | 11.4983 | ef 80 | 0.1731 |
+| 1 | ef 80 | 11.1447 | ef 320 | 0.1538 |
+| 2 | ef 320 | 11.4470 | ef 40 | 0.4589 |
+| 3 | Exact | 11.3663 | ef 160 | 0.1174 |
+| 4 | ef 320 | 11.2696 | ef 80 | 0.2531 |
+| 5 | ef 320 | 11.4200 | Exact | 0.3474 |
+
+With all rounds retained, thresholds of 90%, 95% and 99% selected ef 320. Only 95% was the original target. Omitting one round retained ef 320 in three of five cases. Exhaustively enumerating all 5^5 ordered resamples with replacement selected ef 320 in 1,277 of 3,125 draws (40.86%). This is a descriptive frequency conditional on five rounds, not a probability of future success or an independent validation sample. Repeated tuning queries do not represent new users or new workloads.
+
+[Live execution screenshot](evidence/stability-run.jpg) · [Graph screenshot](evidence/stability-graphs.jpg) · [Console output](evidence/stability.txt) · [Workflow](report_plots/fig1b.png) · [Selection frequencies](report_plots/fig10.png) · [Plot code](stability_plots.py)
+
+[Omissions](extension/stability/leave_one_out.csv) · [Thresholds](extension/stability/thresholds.csv) · [Resampling counts](extension/stability/paired_resampling.csv) · [Input file hashes](extension/stability/input_sha256.json). Hashes reflect file bytes and can change if Git converts line endings.

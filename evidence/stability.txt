@@ -1,0 +1,23 @@
+Qdrant | offline analysis of archived tuning measurements
+Verified 3,000 timed queries, 30 blocks, 6 modes and 5 paired rounds.
+Target: 95% mean Recall@10. Original selection: 320
+Omitted    Winner   Mean ms    Recall    Runner-up   Gap ms
+none          320   11.4983    100.0%          80   0.1731
+1              80   11.1447     99.1%         320   0.1538
+2             320   11.4470    100.0%          40   0.4589
+3           exact   11.3663    100.0%         160   0.1174
+4             320   11.2696    100.0%          80   0.2531
+5             320   11.4200    100.0%       exact   0.3474
+Original selection retained: 3 of 5 omissions
+Threshold 90 % | eligible 5 | winner 320
+Threshold 95 % | eligible 5 | winner 320
+Threshold 99 % | eligible 4 | winner 320
+Paired resampling: all 3,125 ordered five-round draws with replacement
+ exact     611   19.55%
+    20       0    0.00%
+    40     386   12.35%
+    80     691   22.11%
+   160     160    5.12%
+   320    1277   40.86%
+Descriptive sensitivity only. No retuning on held-out data.
+Saved CSVs and SHA-256 input hashes in extension\stability
