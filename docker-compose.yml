@@ -1,0 +1,39 @@
+
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "127.0.0.1:6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: benchmark
+      POSTGRES_PASSWORD: benchmark_local_only
+      POSTGRES_DB: vectordb
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  mongodb:
+    image: mongodb/mongodb-atlas-local:preview
+    hostname: mongodb
+    environment:
+      MONGODB_INITDB_ROOT_USERNAME: benchmark
+      MONGODB_INITDB_ROOT_PASSWORD: benchmark_local_only
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mongo_data:/data/db
+      - mongo_config:/data/configdb
+      - mongo_search:/data/mongot
+
+volumes:
+  qdrant_data:
+  postgres_data:
+  mongo_data:
+  mongo_config:
+  mongo_search:
