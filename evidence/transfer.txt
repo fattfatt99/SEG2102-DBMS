@@ -1,0 +1,17 @@
+2026-12-25T03:25:16+08:00 python -u transfer.py
+ANN-Benchmarks 2e081ad32c1eccab72dcb739ad886c310b90f715 BruteForceBLAS angular
+test BLAS mean ms 0.2998, ID agreement 100.000%
+digits BLAS mean ms 0.1488, ID agreement 100.000%
+2026-12-25T03:25:16+08:00 digits seg2102_digits_1798140316825469400 (1697, 64) (100, 64) selected 320
+green indexed 1697
+2026-12-25T03:25:24+08:00 round 1 ['320', '40', 'exact']
+2026-12-25T03:25:31+08:00 round 2 ['320', 'exact', '40']
+2026-12-25T03:25:38+08:00 round 3 ['40', '320', 'exact']
+2026-12-25T03:25:44+08:00 round 4 ['320', 'exact', '40']
+2026-12-25T03:25:50+08:00 round 5 ['exact', '320', '40']
+       mean_ms   p95_ms  recall      qps
+mode                                    
+320    11.9289  29.2510     1.0  83.8457
+40     11.8719  28.9042     1.0  85.1482
+exact  11.5889  30.8653     1.0  86.0535
+2026-12-25T03:25:50+08:00 Digits complete

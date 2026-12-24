@@ -1,0 +1,14 @@
+2026-12-25T03:25:54+08:00 python -u rebuild.py | three new indexes | fixed test split
+2026-12-25T03:25:56+08:00 seg2102_build_1798140354370030700 10000 indexed, seed 3101
+build 1 mode   320 mean  15.885 ms P95  34.428 ms recall 100.0%
+build 1 mode exact mean  18.411 ms P95  39.421 ms recall 100.0%
+build 1 mode    40 mean  17.513 ms P95  35.521 ms recall 91.1%
+2026-12-25T03:26:07+08:00 seg2102_build_1798140364749461900 10000 indexed, seed 3102
+build 2 mode exact mean  17.330 ms P95  33.469 ms recall 100.0%
+build 2 mode   320 mean  17.811 ms P95  36.533 ms recall 100.0%
+build 2 mode    40 mean  17.831 ms P95  34.747 ms recall 89.7%
+2026-12-25T03:26:18+08:00 seg2102_build_1798140375961176400 10000 indexed, seed 3103
+build 3 mode exact mean  16.900 ms P95  35.921 ms recall 100.0%
+build 3 mode   320 mean  15.796 ms P95  32.963 ms recall 100.0%
+build 3 mode    40 mean  12.865 ms P95  29.781 ms recall 93.4%
+2026-12-25T03:26:26+08:00 Rebuild check complete

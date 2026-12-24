@@ -85,3 +85,48 @@ The follow-up reads all three databases again after Qdrant indexing. Its exact Q
 Across five paired queries the indexed Qdrant client averaged 2033.69 ms via localhost and 11.36 ms via 127.0.0.1. The ratio of these means was 178.97×.
 
 **Follow-up check.** MongoDB returned 944 of 1,000 reference neighbours (94.4%) in the later ID-level check, versus 94.8% in the primary evaluation. The recorded difference is 0.4 percentage points. Its cause was not isolated. The other three follow-up scores matched the primary measurements. The table uses the primary evaluation throughout. The follow-up file cannot reconstruct the primary retrieval IDs.
+
+## Additional experiment · selecting a Qdrant search setting
+
+The primary comparison above remains unchanged. This second experiment uses the retained index and two **new** query sets. The rule selects the lowest mean latency among exact search and ef values 20, 40, 80, 160 and 320 whose tuning Recall@10 is at least 95%. It locks the choice before generating test queries. Ties follow the order listed in the script. The target applies to the aggregate, not every query.
+
+| Test on 100 held-out queries | Mean ms | P95 ms | Recall@10 | Queries/s |
+|---|---:|---:|---:|---:|
+| Fixed ef 40 | 11.061 | 24.170 | 93.6% | 90.22 |
+| Selected ef 320 | 12.780 | 25.978 | 100% | 78.11 |
+| Exact | 12.364 | 25.732 | 100% | 82.67 |
+| Selected ef 320, four clients | 10.785 | 27.458 | 100% | 328.41 |
+
+The selected mode met the target. It took 15.5% longer than ef 40 at one client. The fastest eligible setting in hindsight was ef 80 (99.3%, 11.641 ms). The selection stayed locked. Exact and ef 320 matched on recall. Their small timing difference should not be interpreted as statistically significant.
+
+### Running the extension
+
+Use a fresh clone. Run the primary pipeline through the indexed stage first. Start the retained Qdrant service if stopped. Keep the same Compose project name for container counters. The following PowerShell commands assume the virtual environment defined above and Git. The original ANN-Benchmarks project is cloned beside this repository. If the directory already exists, use a separate fresh directory and set ANN_SOURCE to its path.
+
+~~~powershell
+docker compose -p seg2102fresh up -d qdrant
+& $py check_qdrant_index.py
+git clone https://github.com/erikbern/ann-benchmarks.git ../ann
+git -C ../ann checkout 2e081ad32c1eccab72dcb739ad886c310b90f715
+$env:STUDY_OUT = "extension-rerun"
+& $py -u sensitivity.py
+& $py -m pip install -r requirements-extension.txt
+$env:OPENBLAS_NUM_THREADS = "1"
+& $py -u transfer.py
+& $py -u upstream_check.py
+Remove-Item Env:OPENBLAS_NUM_THREADS
+& $py -u rebuild.py
+& $py check_extension.py
+& $py extension_plots.py
+docker compose -p seg2102fresh stop qdrant
+~~~
+
+Wait for 10,000 indexed points before starting. The scripts refuse to overwrite request logs. For another pass choose a new STUDY_OUT. Plotting writes to report_plots in the clone. The image and rebuild runs create four uniquely named collections, leaving the primary collection intact. Timing and the selected mode can change. The archived run used a local package directory for the extra ANN dependencies, and one OpenBLAS thread for transfer and upstream_check.
+
+### Evidence and interpretation
+
+- [Tuning](evidence/tuning.jpg), [held-out test](evidence/holdout.jpg), [four clients](evidence/concurrency.jpg) and [timestamped log](evidence/sensitivity.txt). Five shuffled rounds per setting per phase. Unit-normalised Gaussian vectors use seeds 2102 and 2103. Each client warms up with its first ten assigned requests, then times its share of 100 queries. Four persistent clients handle 25 queries each after a barrier. Throughput divides 100 by the interval from first start to last finish. The client-count phases were sequential.
+- [Image transfer and BLAS](evidence/transfer.jpg) and [log](evidence/transfer.txt). A seeded permutation (2104) of [scikit-learn digits](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html) provides 100 queries and 1,697 indexed 64-dimensional pixel vectors. Exact, ef 40 and ef 320 all achieved 100% neighbour recall. This is not classification accuracy. No digit images are redistributed.
+- [Fresh indexes](evidence/rebuild.jpg) and [log](evidence/rebuild.txt). Three new collections use shuffled insertion seeds 3101 through 3103. Each build gets one test block per setting. Rebuild timings include different background conditions and should be compared within this phase.
+- [Upstream check](evidence/upstream.jpg) and [log](evidence/upstream.txt). The unchanged [ANN-Benchmarks source](https://github.com/erikbern/ann-benchmarks/tree/2e081ad32c1eccab72dcb739ad886c310b90f715) is MIT licensed. See the [license](https://github.com/erikbern/ann-benchmarks/blob/2e081ad32c1eccab72dcb739ad886c310b90f715/LICENSE) and [Aumüller et al.](https://doi.org/10.1016/j.is.2019.02.006). We ran the random-xs-20-angular generator and BruteForceBLAS on its 1,000 queries. This checks one baseline, not the entire paper. The generator and search share the same implementation. Our transfer script independently checks the exact ID sets against NumPy sorting on the project inputs. In-process BLAS time excludes the database client path.
+- [Validation screenshot](evidence/extension-check.jpg), [validation output](evidence/extension_check.txt), [graphs](evidence/extension-graphs.jpg), [PNGs](report_plots/), [raw records](extension/) and [summary](extension/summary.csv). Execution-log screenshots show saved command output. The validation window executes a new check. The summary reports mean and sample SD across blocks. Query IDs start at zero. The three rebuilds use test_truth.csv. CPU seconds cover the whole cgroup interval including warm-up and polling overhead. End memory is a cgroup snapshot including cache, not a peak or index size. No isolation from host activity was assumed.

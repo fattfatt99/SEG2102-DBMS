@@ -1,0 +1,10 @@
+python -u upstream_check.py | ANN-Benchmarks 2e081ad32c1eccab72dcb739ad886c310b90f715
+Generating random-xs-20-angular
+Splitting 10000*None into train/test
+train size: 9000 * 20
+test size:  1000 * 20
+0/1000...
+Train (9000, 20) Test (1000, 20)
+Official distance-threshold recall 1.0
+Strict ID agreement 10000 / 10000
+Ground truth and query code share the upstream exact implementation.

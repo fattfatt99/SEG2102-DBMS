@@ -1,0 +1,15 @@
+load 1500 requests checked against exact IDs
+test 3000 requests checked against exact IDs
+tune 3000 requests checked against exact IDs
+digits 1500 requests checked against exact IDs
+rebuild 900 requests checked against exact IDs
+Verified tuning selection: 320
+       mean_ms_mean  mean_ms_std  p95_ms_mean  recall_mean  qps_mean
+mode                                                                
+160         12.2336       1.0813      25.1268        1.000   81.8742
+20          11.4756       1.2562      24.3983        0.821   87.5637
+320         12.7798       0.9144      25.9783        1.000   78.1068
+40          11.0609       0.6149      24.1697        0.936   90.2206
+80          11.6410       0.9911      25.2074        0.993   85.9939
+exact       12.3644       2.0298      25.7322        1.000   82.6680
+PASS: 99 blocks, 9900 Qdrant requests and 1000 ANN-Benchmarks reference queries
