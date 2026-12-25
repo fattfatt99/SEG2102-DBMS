@@ -59,6 +59,8 @@ The run uses 127.0.0.1 for Qdrant and PostgreSQL and localhost for MongoDB. An e
 
 ## Execution evidence
 
+[Watch the subtitled demonstration on YouTube](https://youtu.be/8sgVJZDxRm8) · [Download the MP4 from GitHub](https://raw.githubusercontent.com/fattfatt99/SEG2102-DBMS/main/evidence/SEG2102-Highlighted.mp4)
+
 ### Docker Desktop and Windows PowerShell · 26 December 2026
 
 [Running containers](evidence/native/docker.png) · [Live retrieval](evidence/native/neighbours.png) · [Baseline summary](evidence/native/summary.png) · [Validation](evidence/native/validation.png) · [Selection stability](evidence/native/stability.png) · [Paired latency](evidence/native/paired.png) · [Plot generation](evidence/native/plots.png)
