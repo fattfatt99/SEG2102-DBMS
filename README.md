@@ -59,6 +59,16 @@ The run uses 127.0.0.1 for Qdrant and PostgreSQL and localhost for MongoDB. An e
 
 ## Execution evidence
 
+### Docker Desktop and Windows PowerShell · 26 December 2026
+
+[Running containers](evidence/native/docker.png) · [Live retrieval](evidence/native/neighbours.png) · [Baseline summary](evidence/native/summary.png) · [Validation](evidence/native/validation.png) · [Selection stability](evidence/native/stability.png) · [Paired latency](evidence/native/paired.png) · [Plot generation](evidence/native/plots.png)
+
+These screenshots come from a separate working copy of commit `418abe4e`. With the three original containers running, `python -u verify_neighbors.py` queried the retained collections using 100 queries. Exact Qdrant matched 1,000 of 1,000 reference neighbours, indexed Qdrant matched 929, pgvector matched 525 and MongoDB matched 942. MongoDB recall in this check was 94.2%, compared with 94.8% in the primary evaluation and 94.4% in the first follow-up. The cause of the variation is unknown. The original report measurements and first follow-up file remain unchanged.
+
+The remaining PowerShell screenshots show scripts running on saved measurements. No new benchmark timings were collected. The final command regenerates [Recall@10](report_plots/fig6.png) and [mean latency](report_plots/fig7.png) alongside Figures 8 and 9.
+
+### Original execution evidence
+
 The JPGs are Windows screenshots of a Python monitor. **Execution log** views display output captured from the named command. **Live execution** views run the listed commands as subprocesses and display their output. **Generated graphs** shows the four PNGs from report_plots. Full log files preserve the lines outside the visible window.
 
 | Stage | Screenshot | Supporting data |
