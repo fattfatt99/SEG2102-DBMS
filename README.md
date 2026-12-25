@@ -157,3 +157,18 @@ With all rounds retained, thresholds of 90%, 95% and 99% selected ef 320. Only 9
 [Live execution screenshot](evidence/stability-run.jpg) · [Graph screenshot](evidence/stability-graphs.jpg) · [Console output](evidence/stability.txt) · [Workflow](report_plots/fig1b.png) · [Selection frequencies](report_plots/fig10.png) · [Plot code](stability_plots.py)
 
 [Omissions](extension/stability/leave_one_out.csv) · [Thresholds](extension/stability/thresholds.csv) · [Resampling counts](extension/stability/paired_resampling.csv) · [Input file hashes](extension/stability/input_sha256.json). Hashes reflect file bytes and can change if Git converts line endings.
+
+## Paired latency comparison for Fig. 7
+
+From the repository root run `python -u paired_latency.py` with Python 3.12 or later. This offline check uses the standard library and [archived trials](extension/trials.csv). It overwrites only the two paired CSVs. It does not start Docker or retune the index.
+
+Within each phase and round, subtract the single-client mean latency at ef 320 from that at ef 80. Positive differences favour ef 320. The SD is the sample standard deviation of the five paired differences. Win counts compare these two settings only.
+
+| Phase | Mean difference (ms) | Sample SD (ms) | ef 80 wins | ef 320 wins |
+| --- | ---: | ---: | ---: | ---: |
+| Tuning | +0.173 | 2.101 | 3 | 2 |
+| Held-out test | −1.139 | 1.223 | 4 | 1 |
+
+During tuning the two wins for ef 320 totalled 4.516 ms across round means, exceeding the 3.651 ms from the three wins for ef 80. Selection used mean latency among eligible configurations.
+
+[Script](paired_latency.py) · [Round results](extension/paired_rounds.csv) · [Summary](extension/paired_summary.csv) · [Console output](evidence/paired_latency.txt) · [Live execution screenshot](evidence/paired_latency.jpg)

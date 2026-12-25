@@ -1,0 +1,23 @@
+Qdrant | Offline paired latency analysis | extension/trials.csv
+Difference = ef 80 minus ef 320 (ms). Positive favours ef 320.
+
+TUNE    Round     ef 80     ef 320    Difference   Faster
+          1      13.7781    12.2976    +1.480466   320
+          2       9.6031    11.7035    -2.100413   80
+          3      12.3013     9.2658    +3.035496   320
+          4      12.2662    12.4132    -0.146981   80
+          5      10.4081    11.8114    -1.403308   80
+Mean +0.173 ms | Sample SD 2.101 ms | Wins: ef 80 = 3, ef 320 = 2
+Sum of winning margins: ef 80 = 3.651 ms, ef 320 = 4.516 ms
+
+TEST    Round     ef 80     ef 320    Difference   Faster
+          1      12.5399    11.9685    +0.571398   320
+          2      12.1117    13.7283    -1.616652   80
+          3      10.8591    13.5594    -2.700362   80
+          4      12.3758    12.9372    -0.561344   80
+          5      10.3187    11.7055    -1.386854   80
+Mean -1.139 ms | Sample SD 1.223 ms | Wins: ef 80 = 4, ef 320 = 1
+Sum of winning margins: ef 80 = 6.265 ms, ef 320 = 0.571 ms
+
+Saved extension/paired_rounds.csv and extension/paired_summary.csv
+Retrospective comparison only. No retuning or new database requests.
